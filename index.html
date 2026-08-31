@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roster — Abuja creators, on call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #E4DCC8;
+    --paper-light: #F1EBDC;
+    --ink: #201D18;
+    --ink-soft: #55503F;
+    --accent: #2C4A7C;
+    --accent-soft: #E7EEF6;
+    --stamp: #B23B1F;
+    --line: #B7A98A;
+    --radius: 3px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a { color:inherit; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 28px; }
+  .rule{ border:none; border-top:1px solid var(--line); margin:0; }
+
+  /* Header */
+  header{ padding:28px 0 20px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-size:20px; font-weight:700; }
+  .logo span{ color:var(--accent); }
+  .navlinks{ display:flex; gap:22px; font-size:14px; }
+  .navlinks a{ text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:2px; }
+  .navlinks a:hover{ border-color:var(--ink-soft); }
+
+  /* Hero */
+  .hero{ padding:56px 0 48px; }
+  .hero h1{ font-size:clamp(34px, 5vw, 54px); line-height:1.05; max-width:760px; }
+  .hero p.lede{ font-size:18px; color:var(--ink-soft); max-width:520px; margin-top:18px; }
+
+  .paths{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:44px; border:1px solid var(--line); }
+  .path{ padding:30px; background:var(--paper-light); }
+  .path + .path{ border-left:1px solid var(--line); }
+  .path .tag{ font-size:12px; color:var(--ink-soft); letter-spacing:0.02em; }
+  .path h2{ font-size:22px; margin-top:6px; }
+  .path p{ color:var(--ink-soft); margin-top:10px; font-size:15px; max-width:340px; }
+  .btn{
+    display:inline-block; margin-top:20px; padding:11px 20px;
+    background:var(--ink); color:var(--paper-light);
+    text-decoration:none; font-size:14px; font-weight:500;
+    border-radius:var(--radius); border:1px solid var(--ink);
+    cursor:pointer;
+  }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn:hover{ opacity:0.88; }
+
+  /* How it works */
+  .how{ padding:64px 0; }
+  .how h2{ font-size:26px; max-width:480px; }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:34px; }
+  .step .num{ font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--accent); font-weight:600; }
+  .step h3{ font-size:16px; margin-top:8px; }
+  .step p{ font-size:14px; color:var(--ink-soft); margin-top:6px; }
+
+  .payout-note{
+    margin-top:36px; padding:18px 20px; background:var(--accent-soft);
+    border-left:3px solid var(--accent); font-size:14px; color:var(--ink);
+    max-width:640px;
+  }
+
+  /* Forms */
+  section.formsection{ padding:56px 0; }
+  .formhead{ display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .formhead h2{ font-size:24px; }
+  .formhead .stampnote{
+    font-size:12px; color:var(--stamp); border:1px solid var(--stamp);
+    padding:3px 8px; border-radius:20px; transform:rotate(-2deg);
+    white-space:nowrap;
+  }
+  form{ margin-top:26px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .field input[type=text], .field input[type=tel], .field input[type=email], .field input[type=date],
+  .field select, .field textarea{
+    width:100%; padding:11px 12px; border:1px solid var(--line); background:var(--paper-light);
+    border-radius:var(--radius); font-family:inherit; font-size:15px; color:var(--ink);
+  }
+  .field textarea{ min-height:80px; resize:vertical; }
+  .field .radiorow{ display:flex; gap:16px; flex-wrap:wrap; margin-top:2px; }
+  .field .radiorow label{ display:flex; align-items:center; gap:6px; font-size:14px; color:var(--ink); margin:0; }
+  .formfoot{ display:flex; align-items:center; gap:16px; margin-top:6px; }
+  .required-note{ font-size:12px; color:var(--ink-soft); }
+
+  .confirm{
+    padding:24px; background:var(--paper-light); border:1px dashed var(--line); margin-top:26px;
+  }
+  .confirm h3{ font-size:18px; }
+  .confirm p{ color:var(--ink-soft); margin-top:8px; font-size:14px; }
+
+  footer{ padding:44px 0 60px; border-top:1px solid var(--line); margin-top:24px; }
+  .footgrid{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; }
+  footer p{ font-size:13px; color:var(--ink-soft); max-width:460px; }
+  .admin-toggle{ font-size:12px; color:var(--ink-soft); background:none; border:none; text-decoration:underline; cursor:pointer; padding:0; }
+
+  .admin{ display:none; margin-top:20px; }
+  .admin.open{ display:block; }
+  .admin h3{ font-size:15px; margin-bottom:10px; }
+  .admin-note{ font-size:12px; color:var(--stamp); margin-bottom:14px; }
+  .subtable{ width:100%; border-collapse:collapse; font-size:13px; }
+  .subtable th, .subtable td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .subtable th{ color:var(--ink-soft); font-weight:500; }
+  .empty{ font-size:13px; color:var(--ink-soft); font-style:italic; }
+
+  @media (max-width:720px){
+    .paths{ grid-template-columns:1fr; }
+    .path + .path{ border-left:none; border-top:1px solid var(--line); }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .grid2{ grid-template-columns:1fr; }
+    .footgrid{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="nav">
+    <div class="logo">RO<span>STER</span></div>
+    <div class="navlinks">
+      <a href="#creator-form">Join as a creator</a>
+      <a href="#client-form">Book a creator</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><hr class="rule"/></div>
+
+<section class="hero wrap">
+  <h1>Every shoot needs someone on call.</h1>
+  <p class="lede">Roster connects Abuja's photographers and content creators with people who need short-term coverage — a launch, a wedding vendor booth, a one-day shoot. We handle the ask, the assignment, and the payout. You only get paid once the work is delivered.</p>
+
+  <div class="paths">
+    <div class="path">
+      <div class="tag">For creators</div>
+      <h2>Get called for work</h2>
+      <p>Put yourself on the roster: your portfolio, your availability, your rates. When a job near you comes in, we reach out — you decide if you're free.</p>
+      <a href="#creator-form" class="btn">Join the roster</a>
+    </div>
+    <div class="path">
+      <div class="tag">For clients</div>
+      <h2>Book coverage</h2>
+      <p>Tell us what you need covered and when. We match you with a creator, arrange transport, and only release payment once you've confirmed delivery.</p>
+      <a href="#client-form" class="btn primary">Request a creator</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"/></div>
+
+<section class="how wrap">
+  <h2>How a booking actually moves</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Client requests</h3>
+      <p>A client submits what they need — event, date, location, deliverables.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>Roster assigns</h3>
+      <p>We match an available creator from the roster and arrange their transport to the job.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Creator delivers</h3>
+      <p>The creator covers the job and submits the work by the agreed deadline.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h3>Payout released</h3>
+      <p>Once the client confirms delivery, Roster releases payment to the creator, minus our commission.</p>
+    </div>
+  </div>
+
+  <div class="payout-note">
+    Clients pay Roster up front, not the creator directly. That's what removes the risk of a creator taking a job and not delivering — the money only moves once the work is actually in the client's hands.
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"/></div>
+
+<section class="formsection wrap" id="creator-form">
+  <div class="formhead">
+    <h2>Join the roster</h2>
+    <div class="stampnote">Reviewed within 48hrs</div>
+  </div>
+  <form id="creatorForm">
+    <div class="grid2">
+      <div class="field">
+        <label for="c-name">Full name *</label>
+        <input type="text" id="c-name" required />
+      </div>
+      <div class="field">
+        <label for="c-phone">Phone / WhatsApp *</label>
+        <input type="tel" id="c-phone" required />
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="c-area">Area in Abuja you're based *</label>
+        <input type="text" id="c-area" placeholder="e.g. Wuse, Gwarinpa, Kuje" required />
+      </div>
+      <div class="field">
+        <label for="c-portfolio">Portfolio link *</label>
+        <input type="text" id="c-portfolio" placeholder="Instagram, drive folder, website" required />
+      </div>
+    </div>
+    <div class="field">
+      <label>What do you cover? *</label>
+      <div class="radiorow">
+        <label><input type="radio" name="c-type" value="Photography" required /> Photography</label>
+        <label><input type="radio" name="c-type" value="Videography" /> Videography</label>
+        <label><input type="radio" name="c-type" value="Both" /> Both</label>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="c-availability">General availability *</label>
+        <input type="text" id="c-availability" placeholder="e.g. Weekends, weekday evenings" required />
+      </div>
+      <div class="field">
+        <label for="c-rate">Your day rate</label>
+        <input type="text" id="c-rate" placeholder="Optional — helps us match you" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Willing to travel across Abuja for a job? *</label>
+      <div class="radiorow">
+        <label><input type="radio" name="c-travel" value="Yes" required /> Yes</label>
+        <label><input type="radio" name="c-travel" value="Within my zone only" /> Within my zone only</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-notes">Anything else we should know</label>
+      <textarea id="c-notes" placeholder="Equipment, style, past clients..."></textarea>
+    </div>
+    <div class="formfoot">
+      <button type="submit" class="btn primary">Submit application</button>
+      <span class="required-note">* required</span>
+    </div>
+  </form>
+  <div class="confirm" id="creatorConfirm" style="display:none;">
+    <h3>You're on the list.</h3>
+    <p>We'll reach out on WhatsApp when a job in your area comes up. No action needed from you until then.</p>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"/></div>
+
+<section class="formsection wrap" id="client-form">
+  <div class="formhead">
+    <h2>Request a creator</h2>
+    <div class="stampnote">Match within 24hrs</div>
+  </div>
+  <form id="clientForm">
+    <div class="grid2">
+      <div class="field">
+        <label for="l-name">Your name *</label>
+        <input type="text" id="l-name" required />
+      </div>
+      <div class="field">
+        <label for="l-phone">Phone / WhatsApp *</label>
+        <input type="tel" id="l-phone" required />
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="l-event">What's the event or job? *</label>
+        <input type="text" id="l-event" placeholder="e.g. product launch, birthday, brand shoot" required />
+      </div>
+      <div class="field">
+        <label for="l-date">Date needed *</label>
+        <input type="date" id="l-date" required />
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="l-location">Location in Abuja *</label>
+        <input type="text" id="l-location" required />
+      </div>
+      <div class="field">
+        <label>Coverage needed *</label>
+        <div class="radiorow">
+          <label><input type="radio" name="l-type" value="Photography" required /> Photos</label>
+          <label><input type="radio" name="l-type" value="Videography" /> Video</label>
+          <label><input type="radio" name="l-type" value="Both" /> Both</label>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="l-budget">Budget for this job *</label>
+      <input type="text" id="l-budget" placeholder="e.g. ₦80,000" required />
+    </div>
+    <div class="field">
+      <label for="l-brief">What should the creator deliver</label>
+      <textarea id="l-brief" placeholder="Shot list, number of edited photos, turnaround time..."></textarea>
+    </div>
+    <div class="formfoot">
+      <button type="submit" class="btn primary">Send request</button>
+      <span class="required-note">* required</span>
+    </div>
+  </form>
+  <div class="confirm" id="clientConfirm" style="display:none;">
+    <h3>Request received.</h3>
+    <p>We're matching you with a creator now. You'll hear back on WhatsApp with who's assigned and a payment link before the job date.</p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="footgrid">
+    <p>Roster is an agency, not just a listing — we vet who's on the roster, arrange transport, and hold payment until delivery is confirmed. Our commission is taken from the client's payment, not added on top for the creator.</p>
+    <button class="admin-toggle" id="adminToggle">View submissions (admin)</button>
+  </div>
+
+  <div class="admin" id="adminPanel">
+    <hr class="rule" style="margin:20px 0;"/>
+    <div class="admin-note">Heads up: this is stored via the artifact's shared storage — anyone with this page's link can view this list. Fine for testing, not for real client data.</div>
+    <h3>Creator applications</h3>
+    <table class="subtable" id="creatorTable"><tbody></tbody></table>
+    <h3 style="margin-top:24px;">Client requests</h3>
+    <table class="subtable" id="clientTable"><tbody></tbody></table>
+  </div>
+</footer>
+
+<script>
+async function saveEntry(prefix, data) {
+  const id = prefix + ':' + Date.now();
+  try {
+    await window.storage.set(id, JSON.stringify(data), true);
+    return true;
+  } catch (e) {
+    console.error('Storage error', e);
+    return false;
+  }
+}
+
+document.getElementById('creatorForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('c-name').value,
+    phone: document.getElementById('c-phone').value,
+    area: document.getElementById('c-area').value,
+    portfolio: document.getElementById('c-portfolio').value,
+    type: (document.querySelector('input[name=c-type]:checked')||{}).value || '',
+    availability: document.getElementById('c-availability').value,
+    rate: document.getElementById('c-rate').value,
+    travel: (document.querySelector('input[name=c-travel]:checked')||{}).value || '',
+    notes: document.getElementById('c-notes').value,
+    submitted: new Date().toLocaleString()
+  };
+  const ok = await saveEntry('creator', data);
+  this.style.display = 'none';
+  document.getElementById('creatorConfirm').style.display = 'block';
+  if (!ok) console.warn('Submission may not have saved.');
+});
+
+document.getElementById('clientForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('l-name').value,
+    phone: document.getElementById('l-phone').value,
+    event: document.getElementById('l-event').value,
+    date: document.getElementById('l-date').value,
+    location: document.getElementById('l-location').value,
+    type: (document.querySelector('input[name=l-type]:checked')||{}).value || '',
+    budget: document.getElementById('l-budget').value,
+    brief: document.getElementById('l-brief').value,
+    submitted: new Date().toLocaleString()
+  };
+  const ok = await saveEntry('request', data);
+  this.style.display = 'none';
+  document.getElementById('clientConfirm').style.display = 'block';
+  if (!ok) console.warn('Submission may not have saved.');
+});
+
+async function loadAdmin(){
+  const creatorBody = document.querySelector('#creatorTable tbody');
+  const clientBody = document.querySelector('#clientTable tbody');
+  creatorBody.innerHTML = '';
+  clientBody.innerHTML = '';
+
+  try {
+    const creatorKeys = await window.storage.list('creator:', true);
+    if (creatorKeys && creatorKeys.keys && creatorKeys.keys.length){
+      for (const k of creatorKeys.keys){
+        try {
+          const res = await window.storage.get(k, true);
+          const d = JSON.parse(res.value);
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td>'+d.name+'</td><td>'+d.phone+'</td><td>'+d.area+'</td><td>'+d.type+'</td><td>'+d.availability+'</td><td>'+d.submitted+'</td>';
+          creatorBody.appendChild(tr);
+        } catch(err) {}
+      }
+      const head = document.createElement('tr');
+      head.innerHTML = '<th>Name</th><th>Phone</th><th>Area</th><th>Type</th><th>Availability</th><th>Submitted</th>';
+      creatorBody.parentNode.insertBefore(head, creatorBody);
+    } else {
+      creatorBody.innerHTML = '<tr><td class="empty">No applications yet.</td></tr>';
+    }
+  } catch(e){ creatorBody.innerHTML = '<tr><td class="empty">No applications yet.</td></tr>'; }
+
+  try {
+    const requestKeys = await window.storage.list('request:', true);
+    if (requestKeys && requestKeys.keys && requestKeys.keys.length){
+      for (const k of requestKeys.keys){
+        try {
+          const res = await window.storage.get(k, true);
+          const d = JSON.parse(res.value);
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td>'+d.name+'</td><td>'+d.phone+'</td><td>'+d.event+'</td><td>'+d.date+'</td><td>'+d.location+'</td><td>'+d.budget+'</td><td>'+d.submitted+'</td>';
+          clientBody.appendChild(tr);
+        } catch(err) {}
+      }
+      const head = document.createElement('tr');
+      head.innerHTML = '<th>Name</th><th>Phone</th><th>Event</th><th>Date</th><th>Location</th><th>Budget</th><th>Submitted</th>';
+      clientBody.parentNode.insertBefore(head, clientBody);
+    } else {
+      clientBody.innerHTML = '<tr><td class="empty">No requests yet.</td></tr>';
+    }
+  } catch(e){ clientBody.innerHTML = '<tr><td class="empty">No requests yet.</td></tr>'; }
+}
+
+document.getElementById('adminToggle').addEventListener('click', function(){
+  const panel = document.getElementById('adminPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) loadAdmin();
+});
+</script>
+
+</body>
+</html>
